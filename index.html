@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mimikara Oboeru N1 - Từ vựng No. 51–100</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-bg: #fce4ec;
+      --text-main: #3d2c31;
+      --text-sub: #8a6d75;
+      --correct-bg: #e8f8ee;
+      --correct-border: #38a169;
+      --correct-text: #22543d;
+      --wrong-bg: #fdeaea;
+      --wrong-border: #e53e3e;
+      --wrong-text: #822727;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(60px);
+        opacity: 0.2;
+      }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(201, 86, 121, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f4d5df;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fff0f4;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--pink-dark);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(201, 86, 121, 0.28);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: #ffe2ea;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .word-card {
+      background: var(--pink-soft);
+      border-left: 5px solid var(--pink-dark);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .word-no {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .word-kanji {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .word-hira {
+      font-size: 16px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .word-meaning-prompt {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .word-hanviet-hint {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      letter-spacing: 0.4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #efd3dc;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pink-dark);
+      background: #fff7f9;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .typing-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .typing-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid #efd3dc;
+      font-size: 17px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .typing-input:focus {
+      border-color: var(--pink-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: var(--pink-dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      background: #b6476a;
+      transform: translateY(-1px);
+    }
+
+    .detail-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fff9fb;
+      border: 1px dashed #e7b7c6;
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .detail-box.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .detail-status {
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .detail-status.ok {
+      color: var(--correct-text);
+    }
+
+    .detail-status.err {
+      color: var(--wrong-text);
+    }
+
+    .detail-row {
+      margin-top: 6px;
+      color: var(--text-main);
+    }
+
+    .detail-example-vi {
+      margin-top: 3px;
+      padding-left: 10px;
+      border-left: 3px solid var(--pink-mid);
+      color: var(--text-sub);
+      font-style: italic;
+    }
+
+    .detail-label {
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .next-btn {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-btn.show {
+      display: block;
+    }
+
+    .finish-screen {
+      text-align: center;
+      padding: 20px 10px;
+      display: none;
+    }
+
+    .finish-screen.show {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .finish-icon {
+      font-size: 56px;
+      margin-bottom: 10px;
+    }
+
+    .finish-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    .finish-score {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      background: var(--pink-soft);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+
+    .finish-msg {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header-tabs" id="headerTabs">
+      <button class="tab-btn active" id="tabQuiz" onclick="switchMode('quiz')">
+        📝 Trắc nghiệm
+      </button>
+      <button class="tab-btn" id="tabType" onclick="switchMode('type')">
+        ⌨️ Luyện gõ từ
+      </button>
+    </div>
+
+    <div id="playArea">
+      <div class="meta-bar">
+        <span id="progressText">Từ 51 / 100</span>
+        <span id="scoreText">Điểm: 0</span>
+      </div>
+
+      <!-- Quiz Mode -->
+      <div id="quizView">
+        <div class="word-card">
+          <div class="word-no" id="quizNo">No. 51</div>
+          <div class="word-kanji" id="quizKanji">くじ</div>
+          <div class="word-hira" id="quizHira">くじ</div>
+        </div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <!-- Typing Mode -->
+      <div id="typeView" class="hidden">
+        <div class="word-card">
+          <div class="word-no" id="typeNo">No. 51</div>
+          <div class="word-meaning-prompt" id="typeMeaning">Lá thăm, xổ số</div>
+          <div class="word-hanviet-hint" id="typeHanviet"></div>
+        </div>
+        <div class="typing-area">
+          <input
+            type="text"
+            id="typeInput"
+            class="typing-input"
+            placeholder="Gõ cách đọc Hiragana hoặc Kanji..."
+            autocomplete="off"
+          />
+          <button class="primary-btn" id="checkTypeBtn" onclick="checkTyping()">Kiểm tra đáp án</button>
+        </div>
+      </div>
+
+      <!-- Detail & Feedback -->
+      <div class="detail-box" id="detailBox">
+        <div class="detail-status" id="detailStatus"></div>
+        <div class="detail-row" id="detailWord"></div>
+        <div class="detail-row" id="detailHanviet"></div>
+        <div class="detail-row" id="detailExample"></div>
+        <div class="detail-example-vi" id="detailExampleVi"></div>
+      </div>
+
+      <button class="primary-btn next-btn" id="nextBtn" onclick="nextQuestion()">
+        Từ tiếp theo →
+      </button>
+    </div>
+
+    <!-- Finish Screen -->
+    <div class="finish-screen" id="finishScreen">
+      <div class="finish-icon">🎉🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Điểm: 50 / 50</div>
+      <p class="finish-msg">
+        Bạn đã đi hết bộ <strong>50 từ vựng Mimikara Oboeru N1 (No. 51–100)</strong>.<br />
+        Cảm ơn bạn đã chăm chỉ luyện tập hôm nay — chúc bạn học thật tốt và chinh phục thành công JLPT N1 nhé! 🌸
+      </p>
+      <button class="primary-btn" onclick="restart()">Luyện tập lại từ đầu ↻</button>
+    </div>
+  </div>
+
+  <script>
+    const vocabData = [
+  {
+    "no": 51,
+    "kanji": "くじ",
+    "hira": "くじ",
+    "hanviet": "",
+    "meaning": "Lá thăm, xổ số",
+    "example": "発表の順番をくじで決めた。",
+    "example_vi": "Chúng tôi đã quyết định thứ tự thuyết trình bằng cách bốc thăm."
+  },
+  {
+    "no": 52,
+    "kanji": "桁",
+    "hira": "けた",
+    "hanviet": "HÀNH",
+    "meaning": "Chữ số, hàng số, đẳng cấp",
+    "example": "計算するとき、桁を間違えてしまった。",
+    "example_vi": "Khi tính toán, tôi đã nhầm hàng chữ số."
+  },
+  {
+    "no": 53,
+    "kanji": "単位",
+    "hira": "たんい",
+    "hanviet": "ĐƠN VỊ",
+    "meaning": "Đơn vị; tín chỉ (đại học)",
+    "example": "リットルは量の単位で、1リットルは1,000ccに当たる。",
+    "example_vi": "Lít là đơn vị đo thể tích, 1 lít tương đương với 1.000 cc."
+  },
+  {
+    "no": 54,
+    "kanji": "一括",
+    "hira": "いっかつ",
+    "hanviet": "NHẤT QUÁT",
+    "meaning": "Gom lại một lần, trả một lần",
+    "example": "授業料1年分を一括で納付した。",
+    "example_vi": "Tôi đã đóng học phí cả 1 năm một lần duy nhất."
+  },
+  {
+    "no": 55,
+    "kanji": "塊 / 固まり",
+    "hira": "かたまり",
+    "hanviet": "KHỐI",
+    "meaning": "Vón cục, tảng, miếng, đám",
+    "example": "ご飯をかまずに塊で飲み込む。",
+    "example_vi": "Nuốt chửng cả cục cơm mà không nhai."
+  },
+  {
+    "no": 56,
+    "kanji": "丈",
+    "hira": "たけ",
+    "hanviet": "TRƯỢNG",
+    "meaning": "Chiều dài (quần áo), tất cả",
+    "example": "スカートの丈をつめる。",
+    "example_vi": "Lên lai (thu ngắn chiều dài) chiếc váy."
+  },
+  {
+    "no": 57,
+    "kanji": "欄",
+    "hira": "らん",
+    "hanviet": "LAN",
+    "meaning": "Cột, ô, mục (trên giấy tờ, báo chí)",
+    "example": "ファックス番号はこの欄の中に書いてください。",
+    "example_vi": "Hãy viết số fax vào trong ô này."
+  },
+  {
+    "no": 58,
+    "kanji": "隅",
+    "hira": "すみ",
+    "hanviet": "NGUNG",
+    "meaning": "Góc, xó",
+    "example": "その箱、邪魔だから、部屋の隅に置いといて。",
+    "example_vi": "Cái hộp đó vướng víu quá, hãy để vào góc phòng đi."
+  },
+  {
+    "no": 59,
+    "kanji": "縁",
+    "hira": "ふち",
+    "hanviet": "DUYÊN",
+    "meaning": "Viền, mép",
+    "example": "茶わんのふちが欠けてしまった。",
+    "example_vi": "Mép cái chén đã bị sứt mẻ mất rồi."
+  },
+  {
+    "no": 60,
+    "kanji": "ひび",
+    "hira": "ひび",
+    "hanviet": "",
+    "meaning": "Vết nứt, rạn nứt",
+    "example": "地震の揺れでビルの壁にひびが入った。",
+    "example_vi": "Vì rung chấn của trận động đất nên tường tòa nhà đã bị nứt."
+  },
+  {
+    "no": 61,
+    "kanji": "分裂",
+    "hira": "ぶんれつ",
+    "hanviet": "PHÂN LIỆT",
+    "meaning": "Rạn nứt, chia rẽ, phân chia",
+    "example": "政党が二つに分裂した。",
+    "example_vi": "Chính đảng đã bị chia rẽ làm hai."
+  },
+  {
+    "no": 62,
+    "kanji": "振動",
+    "hira": "しんどう",
+    "hanviet": "CHẤN ĐỘNG",
+    "meaning": "Sự rung động, chấn động",
+    "example": "このマンションは大通りに面しているので、振動がひどい。",
+    "example_vi": "Khu chung cư này nằm ngay mặt đường lớn nên độ rung rất dữ dội."
+  },
+  {
+    "no": 63,
+    "kanji": "沸騰",
+    "hira": "ふっとう",
+    "hanviet": "PHÍ ĐẰNG",
+    "meaning": "Sôi sục, nóng bỏng",
+    "example": "水は100℃で沸騰する。",
+    "example_vi": "Nước sôi ở 100°C."
+  },
+  {
+    "no": 64,
+    "kanji": "循環",
+    "hira": "じゅんかん",
+    "hanviet": "TUẦN HOÀN",
+    "meaning": "Tuần hoàn, vòng khép kín",
+    "example": "血液の循環が悪い。",
+    "example_vi": "Tuần hoàn máu kém."
+  },
+  {
+    "no": 65,
+    "kanji": "回収",
+    "hira": "かいしゅう",
+    "hanviet": "HỒI THU",
+    "meaning": "Thu hồi",
+    "example": "ペットボトルを回収してリサイクルに回す。",
+    "example_vi": "Thu hồi chai nhựa để đem đi tái chế."
+  },
+  {
+    "no": 66,
+    "kanji": "獲得",
+    "hira": "かくとく",
+    "hanviet": "HOẠCH ĐẮC",
+    "meaning": "Giành được, thu được thành quả",
+    "example": "選挙で勝って政権を獲得した。",
+    "example_vi": "Chiến thắng bầu cử và giành được chính quyền."
+  },
+  {
+    "no": 67,
+    "kanji": "区間",
+    "hira": "くかん",
+    "hanviet": "KHU GIAN",
+    "meaning": "Khu vực, đoạn, chặng",
+    "example": "この区間はトンネルが多い。",
+    "example_vi": "Đoạn đường này có rất nhiều đường hầm."
+  },
+  {
+    "no": 68,
+    "kanji": "施設",
+    "hira": "しせつ",
+    "hanviet": "THỊ THIẾT",
+    "meaning": "Cơ sở vật chất, công trình",
+    "example": "駅のそばに、図書館や市民ホールなど、公共の施設がいくつかある。",
+    "example_vi": "Gần nhà ga có một vài cơ sở công cộng như thư viện hay hội trường thành phố."
+  },
+  {
+    "no": 69,
+    "kanji": "運営",
+    "hira": "うんえい",
+    "hanviet": "VẬN DOANH",
+    "meaning": "Quản lý, điều hành",
+    "example": "学園祭の運営は、すべて学生たちによって行われた。",
+    "example_vi": "Việc điều hành lễ hội trường học hoàn toàn do các sinh viên thực hiện."
+  },
+  {
+    "no": 70,
+    "kanji": "面会",
+    "hira": "めんかい",
+    "hanviet": "DIỆN HỘI",
+    "meaning": "Gặp gỡ, diện kiến, thăm bệnh",
+    "example": "首相はホワイトハウスで大統領と面会した。",
+    "example_vi": "Thủ tướng đã hội kiến với Tổng thống tại Nhà Trắng."
+  },
+  {
+    "no": 71,
+    "kanji": "返却",
+    "hira": "へんきゃく",
+    "hanviet": "PHẢN KHƯỚC",
+    "meaning": "Trả lại, hoàn trả",
+    "example": "図書館に本を返却する。",
+    "example_vi": "Trả lại sách cho thư viện."
+  },
+  {
+    "no": 72,
+    "kanji": "投書",
+    "hira": "とうしょ",
+    "hanviet": "ĐẦU THƯ",
+    "meaning": "Thư bạn đọc, gửi bài góp ý",
+    "example": "新しい法律についての意見を新聞に投書した。",
+    "example_vi": "Tôi đã gửi thư bày tỏ ý kiến về bộ luật mới tới tòa soạn báo."
+  },
+  {
+    "no": 73,
+    "kanji": "検索",
+    "hira": "けんさく",
+    "hanviet": "KIẾM TÁC",
+    "meaning": "Tìm kiếm, tra cứu",
+    "example": "インターネットで検索すれば、たいていのことは調べられる。",
+    "example_vi": "Nếu tìm kiếm trên Internet thì hầu như điều gì cũng có thể tra ra được."
+  },
+  {
+    "no": 74,
+    "kanji": "負傷",
+    "hira": "ふしょう",
+    "hanviet": "PHỤ THƯƠNG",
+    "meaning": "Bị thương",
+    "example": "サッカーの試合中、選手が転倒して足を負傷した。",
+    "example_vi": "Trong trận đấu bóng đá, một cầu thủ đã bị ngã và bị thương ở chân."
+  },
+  {
+    "no": 75,
+    "kanji": "感染",
+    "hira": "かんせん",
+    "hanviet": "CẢM NHIỄM",
+    "meaning": "Lây nhiễm, truyền nhiễm",
+    "example": "この病気は鳥から人に感染する。",
+    "example_vi": "Căn bệnh này lây từ chim sang người."
+  },
+  {
+    "no": 76,
+    "kanji": "作用",
+    "hira": "さよう",
+    "hanviet": "TÁC DỤNG",
+    "meaning": "Tác dụng, ảnh hưởng",
+    "example": "薬の副作用で胃が悪くなった。",
+    "example_vi": "Do tác dụng phụ của thuốc nên dạ dày tôi bị yếu đi."
+  },
+  {
+    "no": 77,
+    "kanji": "依存",
+    "hira": "いぞん",
+    "hanviet": "Y TỒN",
+    "meaning": "Phụ thuộc, lệ thuộc, nghiện",
+    "example": "25歳の姉は、まだ経済的には親に依存している。",
+    "example_vi": "Chị gái 25 tuổi của tôi vẫn còn phụ thuộc tài chính vào bố mẹ."
+  },
+  {
+    "no": 78,
+    "kanji": "解消",
+    "hira": "かいしょう",
+    "hanviet": "GIẢI TIÊU",
+    "meaning": "Xóa bỏ, giải tỏa, hủy bỏ",
+    "example": "ストレスを解消するにはカラオケが一番だと思う。",
+    "example_vi": "Tôi nghĩ hát karaoke là cách tốt nhất để giải tỏa căng thẳng."
+  },
+  {
+    "no": 79,
+    "kanji": "促進",
+    "hira": "そくしん",
+    "hanviet": "XÚC TIẾN",
+    "meaning": "Xúc tiến, thúc đẩy",
+    "example": "販売促進のため、取引先へのマージンを高くした。",
+    "example_vi": "Để thúc đẩy bán hàng, chúng tôi đã tăng tỷ lệ hoa hồng cho đối tác."
+  },
+  {
+    "no": 80,
+    "kanji": "意向",
+    "hira": "いこう",
+    "hanviet": "Ý HƯỚNG",
+    "meaning": "Chí hướng, dự định, ý muốn",
+    "example": "佐藤氏は市長選挙に立候補する意向を固めたようだ。",
+    "example_vi": "Có vẻ như ông Sato đã củng cố ý định ra tranh cử thị trưởng."
+  },
+  {
+    "no": 81,
+    "kanji": "意図",
+    "hira": "いと",
+    "hanviet": "Ý ĐỒ",
+    "meaning": "Ý đồ, mục đích",
+    "example": "提案の意図を説明した。",
+    "example_vi": "Tôi đã giải thích ý đồ của đề xuất đó."
+  },
+  {
+    "no": 82,
+    "kanji": "向上",
+    "hira": "こうじょう",
+    "hanviet": "HƯỚNG THƯỢNG",
+    "meaning": "Cải thiện, nâng cao, vươn lên",
+    "example": "生活水準が向上すると、平均寿命が伸びる。",
+    "example_vi": "Khi mức sống được nâng cao thì tuổi thọ trung bình cũng tăng lên."
+  },
+  {
+    "no": 83,
+    "kanji": "活気",
+    "hira": "かっき",
+    "hanviet": "HOẠT KHÍ",
+    "meaning": "Náo nhiệt, tràn đầy sức sống",
+    "example": "市場は活気に満ちていた。",
+    "example_vi": "Khu chợ tràn đầy không khí náo nhiệt."
+  },
+  {
+    "no": 84,
+    "kanji": "迫力",
+    "hira": "はくりょく",
+    "hanviet": "BÁCH LỰC",
+    "meaning": "Mãnh liệt, sức lôi cuốn, ấn tượng mạnh",
+    "example": "ナイアガラの滝は、近くで見るとすごい迫力だ。",
+    "example_vi": "Thác Niagara khi nhìn từ cự ly gần có sức hút vô cùng mãnh liệt."
+  },
+  {
+    "no": 85,
+    "kanji": "勝利",
+    "hira": "しょうり",
+    "hanviet": "THẮNG LỢI",
+    "meaning": "Thắng lợi, chiến thắng",
+    "example": "AチームはBチームに勝利した。",
+    "example_vi": "Đội A đã giành chiến thắng trước đội B."
+  },
+  {
+    "no": 86,
+    "kanji": "適応",
+    "hira": "てきおう",
+    "hanviet": "THÍCH ỨNG",
+    "meaning": "Thích ứng, thích nghi",
+    "example": "動物は環境に適応したものが生き残る。",
+    "example_vi": "Những loài động vật thích nghi được với môi trường sẽ sống sót."
+  },
+  {
+    "no": 87,
+    "kanji": "調和",
+    "hira": "ちょうわ",
+    "hanviet": "ĐIỀU HÒA",
+    "meaning": "Điều hòa, hài hòa, hòa hợp",
+    "example": "あの建物は新しいが、古い町並みとよく調和している。",
+    "example_vi": "Tòa nhà đó tuy mới nhưng lại rất hài hòa với dãy phố cổ."
+  },
+  {
+    "no": 88,
+    "kanji": "権力",
+    "hira": "けんりょく",
+    "hanviet": "QUYỀN LỰC",
+    "meaning": "Quyền lực",
+    "example": "この国では、大統領は強大な権力を持っている。",
+    "example_vi": "Ở đất nước này, tổng thống nắm giữ quyền lực tối cao."
+  },
+  {
+    "no": 89,
+    "kanji": "権威",
+    "hira": "けんい",
+    "hanviet": "QUYỀN UY",
+    "meaning": "Quyền uy, uy tín",
+    "example": "佐藤教授は植物学の権威だ。",
+    "example_vi": "Giáo sư Sato là một chuyên gia có uy quyền trong ngành thực vật học."
+  },
+  {
+    "no": 90,
+    "kanji": "圧迫",
+    "hira": "あっぱく",
+    "hanviet": "ÁP BÁCH",
+    "meaning": "Áp bức, gây áp lực, chèn ép",
+    "example": "物価高が庶民の生活を圧迫した。",
+    "example_vi": "Giá cả tăng cao đã đè nặng lên đời sống của người dân thường."
+  },
+  {
+    "no": 91,
+    "kanji": "強制",
+    "hira": "きょうせい",
+    "hanviet": "CƯỜNG CHẾ",
+    "meaning": "Cưỡng chế, ép buộc",
+    "example": "ボランティア活動は、強制されてするものではない。",
+    "example_vi": "Hoạt động tình nguyện không phải là việc làm do bị ép buộc."
+  },
+  {
+    "no": 92,
+    "kanji": "規制",
+    "hira": "きせい",
+    "hanviet": "QUY CHẾ",
+    "meaning": "Quy chế, quy định hạn chế",
+    "example": "マラソン大会のため、交通規制が敷かれた。",
+    "example_vi": "Vì giải chạy marathon nên lệnh hạn chế giao thông đã được áp dụng."
+  },
+  {
+    "no": 93,
+    "kanji": "拒否",
+    "hira": "きょひ",
+    "hanviet": "CỰ PHỦ",
+    "meaning": "Cự tuyệt, từ chối, phủ quyết",
+    "example": "会社側は組合の要求を拒否した。",
+    "example_vi": "Phía công ty đã từ chối yêu cầu của công đoàn."
+  },
+  {
+    "no": 94,
+    "kanji": "対抗",
+    "hira": "たいこう",
+    "hanviet": "ĐỐI KHÁNG",
+    "meaning": "Đối kháng, cạnh tranh, chống lại",
+    "example": "数学では彼に対抗できる学生はいない。",
+    "example_vi": "Về môn toán thì không có sinh viên nào có thể cạnh tranh lại được với cậu ấy."
+  },
+  {
+    "no": 95,
+    "kanji": "抗議",
+    "hira": "こうぎ",
+    "hanviet": "KHÁNG NGHỊ",
+    "meaning": "Kháng nghị, phản đối",
+    "example": "増税に抗議するデモが行われた。",
+    "example_vi": "Một cuộc biểu tình phản đối việc tăng thuế đã diễn ra."
+  },
+  {
+    "no": 96,
+    "kanji": "革新",
+    "hira": "かくしん",
+    "hanviet": "CÁCH TÂN",
+    "meaning": "Cách tân, cải cách, đổi mới",
+    "example": "平等な社会の実現のためには、思い切った政治の革新が必要だ。",
+    "example_vi": "Để hiện thực hóa một xã hội bình đẳng, cần phải có sự cải cách chính trị mạnh mẽ."
+  },
+  {
+    "no": 97,
+    "kanji": "原則",
+    "hira": "げんそく",
+    "hanviet": "NGUYÊN TẮC",
+    "meaning": "Nguyên tắc",
+    "example": "この奨学金は、卒業後に返済するのが原則だ。",
+    "example_vi": "Học bổng này về nguyên tắc là phải hoàn trả sau khi tốt nghiệp."
+  },
+  {
+    "no": 98,
+    "kanji": "経過",
+    "hira": "けいか",
+    "hanviet": "KINH QUÁ",
+    "meaning": "Trải qua, trôi qua, diễn tiến",
+    "example": "事件から3ヵ月が経過した。",
+    "example_vi": "Đã 3 tháng trôi qua kể từ sau vụ việc."
+  },
+  {
+    "no": 99,
+    "kanji": "中継",
+    "hira": "ちゅうけい",
+    "hanviet": "TRUNG KẾ",
+    "meaning": "Truyền hình/phát thanh trực tiếp, tiếp sóng",
+    "example": "テニスの試合を中継する。",
+    "example_vi": "Truyền hình trực tiếp trận đấu quần vợt."
+  },
+  {
+    "no": 100,
+    "kanji": "規模",
+    "hira": "きぼ",
+    "hanviet": "QUY MÔ",
+    "meaning": "Quy mô",
+    "example": "会社の規模は10年で2倍になった。",
+    "example_vi": "Quy mô của công ty đã tăng gấp đôi trong 10 năm."
+  }
+];
+
+    let mode = 'quiz';
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function createPetals() {
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = Math.random() * 10 + 8;
+        p.style.width = size + 'px';
+        p.style.height = (size * 0.75) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 7 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function switchMode(newMode) {
+      mode = newMode;
+      document.getElementById('tabQuiz').classList.toggle('active', mode === 'quiz');
+      document.getElementById('tabType').classList.toggle('active', mode === 'type');
+      document.getElementById('quizView').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('typeView').classList.toggle('hidden', mode !== 'type');
+      restart();
+    }
+
+    function restart() {
+      currentIndex = 0;
+      score = 0;
+      answered = false;
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('playArea').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function updateMeta() {
+      const item = vocabData[currentIndex];
+      document.getElementById('progressText').textContent = `Từ ${item.no} / 100`;
+      document.getElementById('scoreText').textContent = `Điểm: ${score}`;
+    }
+
+    function hideDetail() {
+      document.getElementById('detailBox').classList.remove('show');
+      document.getElementById('nextBtn').classList.remove('show');
+    }
+
+    function showDetail(item, isCorrect, extraMsg) {
+      const box = document.getElementById('detailBox');
+      const status = document.getElementById('detailStatus');
+      status.className = 'detail-status ' + (isCorrect ? 'ok' : 'err');
+      status.textContent = isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng! ${extraMsg || ''}`;
+
+      document.getElementById('detailWord').innerHTML =
+        `<span class="detail-label">Từ vựng:</span> ${item.kanji} (${item.hira}) — ${item.meaning}`;
+
+      const hvRow = document.getElementById('detailHanviet');
+      if (item.hanviet) {
+        hvRow.innerHTML = `<span class="detail-label">Hán Việt:</span> ${item.hanviet}`;
+        hvRow.style.display = 'block';
+      } else {
+        hvRow.style.display = 'none';
+      }
+
+      document.getElementById('detailExample').innerHTML =
+        `<span class="detail-label">Ví dụ:</span> ${item.example}`;
+      document.getElementById('detailExampleVi').textContent =
+        `→ Dịch: ${item.example_vi}`;
+
+      box.classList.add('show');
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.textContent = currentIndex === vocabData.length - 1 ? 'Xem kết quả 🎉' : 'Từ tiếp theo →';
+      nextBtn.classList.add('show');
+    }
+
+    function renderQuestion() {
+      answered = false;
+      hideDetail();
+      updateMeta();
+      const item = vocabData[currentIndex];
+
+      if (mode === 'quiz') {
+        document.getElementById('quizNo').textContent = `No. ${item.no}`;
+        document.getElementById('quizKanji').textContent = item.kanji;
+        document.getElementById('quizHira').textContent = item.hira;
+
+        const distractors = shuffle(vocabData.filter(v => v.no !== item.no)).slice(0, 3);
+        const options = shuffle([item, ...distractors]);
+
+        const list = document.getElementById('optionsList');
+        list.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = opt.meaning;
+          btn.onclick = () => selectOption(btn, opt, item);
+          list.appendChild(btn);
+        });
+      } else {
+        document.getElementById('typeNo').textContent = `No. ${item.no}`;
+        document.getElementById('typeMeaning').textContent = item.meaning;
+        const hvEl = document.getElementById('typeHanviet');
+        if (item.hanviet) {
+          hvEl.textContent = `Hán Việt: ${item.hanviet}`;
+          hvEl.style.display = 'block';
+        } else {
+          hvEl.style.display = 'none';
+        }
+        const input = document.getElementById('typeInput');
+        input.value = '';
+        input.disabled = false;
+        input.focus();
+        document.getElementById('checkTypeBtn').disabled = false;
+      }
+    }
+
+    function selectOption(clickedBtn, chosen, correctItem) {
+      if (answered) return;
+      answered = true;
+      const isCorrect = chosen.no === correctItem.no;
+      if (isCorrect) score++;
+
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correctItem.meaning) {
+          btn.classList.add('correct');
+        }
+      });
+      if (!isCorrect) clickedBtn.classList.add('wrong');
+
+      updateMeta();
+      showDetail(correctItem, isCorrect, '');
+    }
+
+    function checkTyping() {
+      if (answered) return;
+      const input = document.getElementById('typeInput');
+      const val = input.value.trim();
+      if (!val) {
+        input.focus();
+        return;
+      }
+      answered = true;
+      input.disabled = true;
+      document.getElementById('checkTypeBtn').disabled = true;
+
+      const item = vocabData[currentIndex];
+      const isCorrect = (val === item.hira || val === item.kanji);
+      if (isCorrect) score++;
+
+      updateMeta();
+      showDetail(item, isCorrect, `Đáp án là: ${item.kanji} (${item.hira})`);
+    }
+
+    function nextQuestion() {
+      if (currentIndex < vocabData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        document.getElementById('playArea').classList.add('hidden');
+        const percent = Math.round((score / vocabData.length) * 100);
+        document.getElementById('finalScoreText').textContent = `Điểm: ${score} / ${vocabData.length} (${percent}%)`;
+        document.getElementById('finishScreen').classList.add('show');
+      }
+    }
+
+    document.getElementById('typeInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        if (!answered) checkTyping();
+        else nextQuestion();
+      }
+    });
+
+    createPetals();
+    renderQuestion();
+  </script>
+</body>
+</html>
